@@ -8,7 +8,7 @@ gh_notifications_cleanup() {
     local -a done_ids
     local -i failed=0 skipped=0
 
-    response=$(gh api notifications --paginate --slurp) || {
+    response=$(gh api "notifications?all=true" --paginate --slurp) || {
         print -u2 "Failed to fetch notifications."
         return 1
     }
